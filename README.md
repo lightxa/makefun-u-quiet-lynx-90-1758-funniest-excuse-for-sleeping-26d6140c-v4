@@ -14,10 +14,17 @@ through an alarm:
 The excuse is built from a morning routine almost everyone has actually
 dreamed through: hearing the alarm, showering, getting dressed, and leaving
 on time. Those believable details make the lie sound sincere for most of the
-sentence, so the turn lands harder at the end. The punchline is saved for the
-final clause, where the speaker treats the dream as a completed shift and
-implies that doing the morning a second time would be unreasonable. The words
-are plain enough to mumble half asleep, with no clever vocabulary to trip over.
+sentence, so the turn lands harder at the end. The commas also pace that list
+like a rushed checklist, which quietly mirrors the hurried morning being
+described before the single word "so" switches into flat, bureaucratic logic.
+The punchline is saved for the final clause, where "already" and "once" do
+the counting for the speaker: the dream is treated as a completed shift, and
+doing the morning a second time is implied to be unreasonable rather than
+merely unlucky. The words are plain enough to mumble half asleep, with no
+clever vocabulary to trip over. Rereading the exact output, that restraint is
+also the risk: there is no apology anywhere in the line, so the same deadpan
+confidence that makes it funny could read as defiant to a judge who wants the
+speaker to sound sorry.
 
 ## How to run
 
@@ -49,6 +56,20 @@ Checks actually run locally before committing:
   (`cmp` clean, sha256
   `aa5da5dc26b7c95b34f437a796ea37dbada11e077006ebfa4c1de13cb49d06e0`).
 - `python3 -m py_compile main.py` passed.
+
+Repair recheck run again after that, using only fresh custom output paths:
+
+- Two runs into two separate nested folders that did not exist yet both
+  exited 0, and a third run overwriting the first path also exited 0.
+- Each output was exactly 1 line and 21 words: 111 characters excluding the
+  trailing newline, 112 characters and 112 bytes including it, with a single
+  trailing newline and no second blank line.
+- `cmp` found the outputs from the separate folders byte identical, and still
+  identical after the overwrite run, with the same sha256 as above
+  (`aa5da5dc26b7c95b34f437a796ea37dbada11e077006ebfa4c1de13cb49d06e0`).
+- Not retested in this repair pass: the default `/output/entry.txt` path,
+  `py_compile`, invalid arguments, or unwritable output locations, so this
+  recheck says nothing new about those cases.
 
 ## Honest limitations
 
